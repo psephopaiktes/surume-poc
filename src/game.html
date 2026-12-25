@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#112038">
+  <meta name="surume-lan" content="">
+  <title>SURUME 09 | 波止場トレーニング</title>
+  <style>/* STYLE */</style>
+</head>
+<body>
+  <main id="game" hidden>
+    <canvas id="arena" aria-label="波止場トレーニング。左側で移動、右側のボタンで射撃、サブ、センプク"></canvas>
+    <section id="chart" hidden aria-label="マップ。外側をタップして閉じる">
+      <canvas width="720" height="720" id="location" aria-label="ステージ上の現在地と向き、塗った場所"></canvas>
+    </section>
+    <div id="hud">
+      <div id="status">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" stroke="none" d="M16 1C13 7 4 15 4 21a12 11 0 0 0 24 0C28 15 19 7 16 1Z"/><path stroke="#152136" d="M10 20q0 5 5 6"/></svg>
+        <strong id="state">待機中</strong>
+        <i></i><i></i><i></i>
+      </div>
+      <div id="tools">
+        <button id="gyro" hidden aria-label="ジャイロを有効にする">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="9" width="22" height="14" rx="3" transform="rotate(-20 16 16)"/><path d="M4 10 Q6 4 13 3M19 29Q26 28 28 22M21 13L22 16"/></svg>
+          <span>ジャイロ</span>
+        </button>
+        <button class="round" id="settings" aria-label="操作設定">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 3h6l.8 3.6 3 1.7 3.6-1 3 5.2-2.8 2.6v2.6l2.8 2.6-3 5.2-3.6-1-3 1.7L19 29h-6l-.8-3-3-1.7-3.6 1-3-5.2 2.8-2.6v-3L2.6 12l3-5.2 3.6 1 3-1.7Z"/><circle cx="16" cy="16" r="4.5"/></svg>
+        </button>
+      </div>
+      <div id="sight"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14" stroke-dasharray="15 7" stroke-dashoffset="-3.5"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/><circle class="dot" cx="24" cy="24" r="3"/></svg></div>
+      <div id="stick" class="hint"><div id="knob"></div><span>移動</span></div>
+      <div id="combat" role="group" aria-label="アクション">
+        <button id="sub" aria-label="サブ・ボムを投げる">
+          <svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M25 96C8 91 3 72 4 55Q6 7 57 4Q87 2 96 23Q98 27 94 31L32 94Q29 98 25 96Z"/></svg>
+          <svg class="symbol" viewBox="0 0 36 36" aria-hidden="true"><circle cx="15" cy="21" r="10.5"/><path d="m18 10 3-5 6 4-3 5M24 7l3-4M30 5l3-1M30 9l3 2M9 20q1-4 5-5"/></svg>
+          <span>サブ</span>
+        </button>
+        <button id="mainFire" aria-label="メイン射撃">
+          <svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M54 3C79 4 98 21 98 46C98 80 80 98 50 98C24 98 7 84 2 57Q1 53 5 49L48 6Q51 3 54 3Z"/></svg>
+          <svg class="symbol" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><path d="M20 2v9m0 18v9M2 20h9m18 0h9"/><circle cx="20" cy="20" r="4" fill="currentColor" stroke="none"/></svg>
+          <span>メイン</span>
+        </button>
+        <button id="dive" aria-label="センプク">
+          <svg class="plate" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M3 44C4 15 26 4 55 3C85 1 98 15 98 49C98 82 78 97 48 97C19 97 2 76 3 44Z"/></svg>
+          <svg class="symbol" viewBox="0 0 48 40" aria-hidden="true"><path d="M24 3v19m-9-9 9 9 9-9M4 28q5-5 10 0t10 0 10 0 10 0M4 35q5-5 10 0t10 0 10 0 10 0"/></svg>
+          <span>センプク</span>
+        </button>
+      </div>
+      <div id="actions">
+        <button class="round" id="map" aria-label="マップ" aria-controls="chart" aria-expanded="false">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 7 9-4 8 4 9-4v22l-9 4-8-4-9 4Zm9-4v22m8-18v22"/></svg>
+          <span>マップ</span>
+        </button>
+        <button class="round" id="nice" aria-label="ナイス">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14h6v14H4Zm6 2c4-3 6-7 7-12 5-2 6 3 4 9h5q4 0 3 4l-2 8q-1 3-4 3H10"/></svg>
+          <span>ナイス</span>
+        </button>
+        <button class="round" id="reset" aria-label="正面リセット">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12a12 12 0 1 1 1 11M5 5v7h7"/><path d="m16 9 5 13-5-3-5 3Z" fill="currentColor" stroke-width="1.4"/></svg>
+          <span>正面</span>
+        </button>
+      </div>
+      <div id="cheer" hidden>ナイス！</div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+  </main>
+  <section id="desktop" hidden aria-labelledby="desktopTitle">
+    <div class="ticket">
+      <div class="wordmark">SURUME <b>09</b></div>
+      <h1 id="desktopTitle">スマホでプレイ</h1>
+      <p id="scanHelp">スマホのカメラで読み取ると、このページが開きます。</p>
+      <canvas hidden id="qr" aria-label="スマホでゲームを開くQRコード"></canvas>
+      <div id="playUrl"></div>
+      <label id="chooseAddress" hidden>接続先<select id="address"></select></label>
+    </div>
+  </section>
+  <dialog id="motionPrompt" aria-labelledby="motionTitle" aria-describedby="motionMessage">
+    <h1 id="motionTitle">ジャイロでエイム</h1>
+    <p id="motionMessage" role="status"></p>
+    <button class="flat" id="allowMotion" autofocus>ジャイロを有効にする</button>
+    <button id="touchOnly" hidden>タッチ操作でプレイ</button>
+  </dialog>
+  <dialog id="options" closedby="any" aria-labelledby="optionTitle">
+    <header><h1 id="optionTitle">操作設定</h1><button aria-label="閉じる" class="close">×</button></header>
+    <div class="fields">
+      <label>ドラッグで視点旋回 <input id="assist" type="checkbox" checked></label>
+      <label>ジャイロ感度 <output id="gainOut"></output><input id="gain" type="range" min=".4" max="4" step=".1" value="1.8"></label>
+      <label>ジャイロの左右を反転 <input id="flipX" type="checkbox"></label>
+      <label>ジャイロの上下を反転 <input id="flipY" type="checkbox"></label>
+      <p id="sensorInfo"></p>
+      <p>スマホを構えて「正面」を押すと、その姿勢で照準をリセットします。左右の端を上にスワイプすると全画面になり、下にスワイプすると戻ります。非対応のブラウザではツールバーの開閉に使えます。</p>
+      <p>左をスライドして移動。メインを押して連射、サブでボムを投げます。自分の色を塗った壁に向かってセンプクで進むと登れます。マップを開いている間も操作できます。</p>
+    </div>
+  </dialog>
+  <script type="module">
+  /* DESKTOP */
+  if (isPhoneOrTablet()) {
+    document.getElementById('game').hidden = false
+    /* GAME */
+  } else {
+    showDesktop()
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "surume-poc",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "dev": "npm run build && node scripts/serve.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "rolldown": "1.6.0",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}
