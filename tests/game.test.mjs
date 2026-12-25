@@ -476,7 +476,7 @@ test('ray, muzzle and bomb aim into the yard and walls stop shots',()=>{
   approx(wall.pos[2],5.85)
 })
 test('static build is self-contained',()=>{
-  const html=readFileSync('dist/index.html','utf8')
+  const html=readFileSync('docs/index.html','utf8')
   assert.match(html,/function runGame\(/)
   assert.doesNotMatch(html,/<script[^>]+src=|<link[^>]+href=|\/(?:\* GAME \*|\* STYLE \*)\//)
 })

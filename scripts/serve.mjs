@@ -29,7 +29,7 @@ const port = Number(process.env.PORT ?? 5173)
 const server = createServer(credentials(), (req, res) => {
   if (req.url?.split('?')[0] !== '/'){ res.writeHead(404).end(); return }
   res.writeHead(200, {'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store'})
-  const page = readFileSync('dist/index.html', 'utf8')
+  const page = readFileSync('docs/index.html', 'utf8')
   // Give a browser on this Mac a usable alternative to a loopback URL.
   // Never bake development network addresses into the distributable file.
   const local = req.socket.remoteAddress?.startsWith('127.')

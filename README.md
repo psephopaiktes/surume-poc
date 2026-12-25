@@ -14,7 +14,11 @@
 
 開発サーバーは全ネットワークインターフェースの5173番ポートで、ゲームのHTMLだけを配信します。信頼できるローカルネットワークで使い、終了時はMac側でCtrl+Cを押します。ソースを変更したら `npm run build` 後にページを再読み込みします。
 
-標準では起動時に自己署名証明書を生成します。証明書の警告が出る場合やセンサーが使えない場合は、スマホが信頼する証明書を `TLS_KEY` と `TLS_CERT` に指定するか、`dist/index.html` をHTTPSの静的ホストに配置してください。端末によってはセンサー自体を利用できません。
+標準では起動時に自己署名証明書を生成します。証明書の警告が出る場合やセンサーが使えない場合は、スマホが信頼する証明書を `TLS_KEY` と `TLS_CERT` に指定するか、`docs/index.html` をHTTPSの静的ホストに配置してください。端末によってはセンサー自体を利用できません。
+
+## GitHub Pages で公開
+
+`npm run build` で生成した `docs/index.html` をコミットして `main` にプッシュします。GitHub の Settings → Pages で公開元に `main` の `/docs` を選んで保存します。
 
 ## 操作
 
@@ -42,7 +46,7 @@
 ## 開発
 
 - `npm test` でビルドと、入力、当たり判定、Three.jsのカメラと照準の一致、モデルの再利用、着弾時の更新範囲などの自動テストを実行します。実機センサーと通信の確認は別途必要です。
-- `npm run build` でTypeScriptをコンパイルし、RolldownでThree.jsと描画コードをまとめます。CSS、JavaScript、Three.jsのライセンスを埋め込んだ `dist/index.html` だけで配布できます。実行時はWebGL 2を使い、外部の画像・CDN・APIは不要です。
+- `npm run build` でTypeScriptをコンパイルし、RolldownでThree.jsと描画コードをまとめます。CSS、JavaScript、Three.jsのライセンスを埋め込んだ `docs/index.html` だけで配布できます。実行時はWebGL 2を使い、外部の画像・CDN・APIは不要です。
 - スマホでのみThree.jsを初期化します。ステージは1つのメッシュに結合し、影を起動時に生成します。プレイヤーはパーツごとに位置と回転を更新し、弾と飛沫は `InstancedMesh` でまとめて描画します。塗りとマップは同じ2Dキャンバスを参照し、着弾時に変更範囲だけをGPUに転送します。
 - 本番のPC画面では、開いているページのURLをパス、クエリ、ハッシュごとQRコードとその下に表示します。`localhost` などから開くときだけ、開発サーバーが渡すLANアドレスに置き換えて同じWi-Fiの案内を出します。配布用HTMLに開発機のIPは保存しません。PCでHTMLを直接開いた場合はサーバーの起動方法を表示します。
 - QRコードの生成には Kazuhiko Arase 氏の QRCode for JavaScript（MIT、`qrcode-terminal` 0.12.0 同梱版）を使用しています。ライセンスは `src/vendor/qr.js` にあります。
